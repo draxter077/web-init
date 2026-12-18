@@ -1,0 +1,43 @@
+{
+  "name":"nomeCompleto",
+  "short_name":"nome",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"red",
+  "theme_color":"red",
+  "icons":[
+    {
+      "src":"./assets/icons/icon192x192.png",
+      "sizes":"192x192",
+      "type":"image/png"
+    },
+    {
+      "src":"./assets/icons/icon512x512.png",
+      "sizes":"512x512",
+      "type":"image/png"
+    },
+    {
+      "src":"./assets/icons/icon512x512mask.png",
+      "sizes":"512x512",
+      "type":"image/png",
+      "purpose":"maskable"
+    }
+  ],
+  "screenshots":[
+    {
+      "src":"./assets/icons/screenshot1280x720.png",
+      "sizes":"1280x720",
+      "type":"image/png",
+      "form_factor":"wide",
+      "label":"Tela principal no Desktop"
+    },
+    {
+      "src":"./assets/icons/screenshot390x844.png",
+      "sizes":"390x844",
+      "type":"image/png",
+      "form_factor":"narrow",
+      "label":"Tela principal no Smartphone"
+    }
+  ]
+}
