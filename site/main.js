@@ -288,9 +288,11 @@ window.construct = async function construct(d){
     const root = document.getElementById("root")
     if(d == undefined){
         root.innerHTML = ""
-        if(window.location.href.split("br/")[1]){
-            let path = window.location.href.split("br/")[1]
-            if(path == "admin") root.appendChild(cP(admin()))
+	let cleanURL = window.location.href.replaceAll("://","")
+	if(cleanURL[cleanURL.length - 1] == "/") cleanURL = cleanURL.slice(0, cleanURL.length - 1) // Apaga caso haja slide vazio no final
+        if(cleanURL.includes("/")){
+            let paths = cleanURL.split("/")
+            if(paths[1] == "admin" && paths.length == 2) root.appendChild(cP(admin()))
             else root.appendChild(cP(notfound()))
         }
         else root.appendChild(cP(main()))
