@@ -15,7 +15,7 @@ export default function main(){
         
     }
     const script = document.createElement('script')
-    script.element = 'application/ld+json'
+    script.type = 'application/ld+json'
     script.text = JSON.stringify(SD)
     document.head.appendChild(script)
 

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'meu-app-v1';
+const CACHE_NAME = 'nomeCompleto';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './assets/icons/icon192.png',
-  './assets/icons/icon512.png'
+  './assets/icons/icon192x192.png',
+  './assets/icons/icon512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
