@@ -192,7 +192,7 @@ window.cE = function cE(objectJSON, id){
     if(objectJSON.events){
         for(let i = 0; i < objectJSON.events.length; i++){
             let ev = objectJSON.events[i]
-            if(ev.args && ev.args.element) ev.args.element = element
+            if(ev.args && ev.args.element) ev.args.element = element // Duas checagens para evitar undefined no primeiro
 
             if(ev.target == "window") window.addEventListener(ev.type, async () => await ev.function(ev.args) || await ev.function())
             else element.addEventListener(ev.type, async () => await ev.function(ev.args) || await ev.function())
@@ -304,7 +304,7 @@ axios.defaults.headers.common["ngrok-skip-browser-warning"] = "69420"
 
 construct()
 
-if( !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)){document.getElementById("pwa").style.display = "flex"}
+if( !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)) document.getElementById("pwa").style.display = "flex"
 
 if('serviceWorker' in navigator){window.addEventListener('load', async () => {await navigator.serviceWorker.register('./sw.js');});}
 window.pwa = undefined

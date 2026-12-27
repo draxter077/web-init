@@ -1,3 +1,57 @@
+async function pwaWindow(innerHTML){
+    const wName = "pwaWindow"
+    const w = cP(
+         {
+	    id:wName,
+	    element:"div",
+	    style:`
+		{
+		    position:fixed;
+		    top:0%;
+		    left:0%;
+		    display:flex;
+		    justify-content:center;
+		    align-items:center;
+		    width:100%;
+		    height:100%;
+		    transform:scale(0);
+		    z-index:5;
+		    transition:all 0.5s;
+		}`,
+	    children:[
+		{
+		    element:"div",
+		    style:`
+			{
+			    width:50%;
+			    height:50%;
+			    background:green;
+			}`,
+		    innerHTML:innerHTML,
+		    events:[
+			{
+			    target:"element",
+			    type:"click",
+			    function:async () => {
+				document.getElementById(wName).style = "transform:scale(0);"
+				document.getElementById("root").style = "opacity:1;"
+				await new Promise(resolve => setTimeout(resolve, 550))
+				document.body.removeChild(document.getElementById(wName))
+			    }
+			}
+		    ]
+		}
+	    ],
+	},
+	undefined
+    )
+
+    document.body.appendChild(w)
+    await new Promise(resolve => setTimeout(resolve, 10))
+    w.style = "transform:scale(1);"
+    document.getElementById("root").style = "opacity:0.5;"
+}
+
 export default function main(){
     return(
         {
@@ -24,68 +78,22 @@ export default function main(){
                 {
                     target:"element",
                     type:"click",
-                    function:async () => {
-                        const navig = navigator.userAgent;
-                        if(pwa != undefined){
-                            //pwa.prompt()
-                            //await pwa.userChoice
-                        //}
-                        //else if( /Safari/i.test(navig) && !/Chrome|CriOS|Edg|EdgiOS|FxiOS|OPR|Opera|Brave/i.test(navig) ){
-                            const wName = "pwaWindow"
-                            const w = cP(
-                                {
-                                    id:wName,
-                                    element:"div",
-                                    style:`
-                                        {
-                                            position:fixed;
-                                            top:0%;
-                                            left:0%;
-                                            display:flex;
-                                            justify-content:center;
-                                            align-items:center;
-                                            width:100%;
-                                            height:100%;
-                                            transform:scale(0);
-                                            z-index:5;
-                                            transition:all 0.5s;
-                                        }`,
-                                    children:[
-                                        {
-                                            element:"div",
-                                            style:`
-                                                {
-                                                    width:50%;
-                                                    height:50%;
-                                                    background:green;
-                                                }`,
-                                            events:[
-                                                {
-                                                    target:"element",
-                                                    type:"click",
-                                                    function:async () => {
-                                                        document.getElementById(wName).style = "transform:scale(0);"
-                                                        document.getElementById("root").style = "opacity:1;"
-                                                        await new Promise(resolve => setTimeout(resolve, 550))
-                                                        document.body.removeChild(document.getElementById(wName))
-                                                    }
-                                                }
-                                            ]
-                                        }
-                                    ],
-                                },
-                                undefined
-                            )
-
-                            document.body.appendChild(w)
-                            await new Promise(resolve => setTimeout(resolve, 10))
-                            w.style = "transform:scale(1);"
-                            document.getElementById("root").style = "opacity:0.5;"
-                        }
-                        else{
-                            alert("Dispositivo não compatível")
-                        }
-                    }
+		    args:{element:true},
+                    function:async (args) => {
+			async function a(args){
+				args.element.removeEventListener("click", a)
+				const navig = navigator.userAgent;
+				if(pwa != undefined){
+				    pwa.prompt()
+				    await pwa.userChoice
+				}
+				else if( /Safari/i.test(navig) && !/Chrome|CriOS|Edg|EdgiOS|FxiOS|OPR|Opera|Brave/i.test(navig) ) await pwaWindow("Você está em um Safari. Clique aqui e tal")
+				else if(/Firefox\//i.test(navig)) await pwaWindow("Você está em um Firefox. Clique aqui e tal")
+				else await pwaWindow("Dispositivo não compatível")
+				args.element.addEventListener("click", a)
+			}
+			await a(args)
+		    }
                 }
             ]
         }
