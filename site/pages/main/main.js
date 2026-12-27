@@ -5,8 +5,8 @@ import who from "./who.js"
 import services from "./services.js"
 import method from "./method.js"
 import faq from "./faq.js"
-import foot from "./foot.js"
-import ph from "./ph.js"
+import foot from "../common/foot.js"
+import ph from "../common/ph.js"
 
 export default function main(){
     const SD = { // Padrão em todo main de página

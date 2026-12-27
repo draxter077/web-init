@@ -1,5 +1,6 @@
 import main from "./pages/main/main.js"
 import admin from "./pages/admin/main.js"
+import notfound from "./pages/notfound/main.js"
 
 export function randomName(names){
     const chars = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", 
@@ -194,8 +195,15 @@ window.cE = function cE(objectJSON, id){
             let ev = objectJSON.events[i]
             if(ev.args && ev.args.element) ev.args.element = element // Duas checagens para evitar undefined no primeiro
 
-            if(ev.target == "window") window.addEventListener(ev.type, async () => await ev.function(ev.args) || await ev.function())
-            else element.addEventListener(ev.type, async () => await ev.function(ev.args) || await ev.function())
+	    if(ev.target == "window"){
+	    	if(ev.args && ev.args.e) window.addEventListener(ev.type, async (e) => await ev.function(e))
+		else if(ev.args) window.addEventListener(ev.type, async () => await ev.function(ev.args))
+		else window.addEventListener(ev.type, async () => await ev.function())
+            }
+	    else{
+	    	if(ev.args) element.addEventListener(ev.type, async () => await ev.function(ev.args))
+		else element.addEventListener(ev.type, async () => await ev.function())
+            } 
         }
     }
     return(element)
@@ -282,16 +290,16 @@ window.construct = async function construct(d){
         root.innerHTML = ""
         if(window.location.href.split("br/")[1]){
             let path = window.location.href.split("br/")[1]
-            if(path == "admin"){root.appendChild(cP(admin()))}
-            else{root.appendChild(cP(main()))}
+            if(path == "admin") root.appendChild(cP(admin()))
+            else root.appendChild(cP(notfound()))
         }
-        else{root.appendChild(cP(main()))}
+        else root.appendChild(cP(main()))
     }
     else{
         root.style.opacity = 0
         await new Promise(r => setTimeout(r,600))
         root.innerHTML = ""
-        if(d.page == "admin"){root.appendChild(cP(admin(d.data)))}
+        if(d.page == "admin") root.appendChild(cP(admin(d.data)))
         await new Promise(r => setTimeout(r,100))
         root.style.opacity = 1
     }
@@ -300,19 +308,10 @@ window.construct = async function construct(d){
 window.apiUrl = "https://ace-chimp-merry.ngrok-free.app/"
 window.whatsappUrl = "https://wa.me/"
 window.instagramUrl = "https://www.instagram.com/"
+window.pwa = undefined
 axios.defaults.headers.common["ngrok-skip-browser-warning"] = "69420"
 
 construct()
-
-if( !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)) document.getElementById("pwa").style.display = "flex"
-
-if('serviceWorker' in navigator){window.addEventListener('load', async () => {await navigator.serviceWorker.register('./sw.js');});}
-window.pwa = undefined
-window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault()
-    window.pwa = e
-    document.getElementById("pwa").style.display = "flex"
-})
 
 let l = document.getElementById("loading")
 l.style.opacity = 0

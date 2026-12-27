@@ -53,6 +53,8 @@ async function pwaWindow(innerHTML){
 }
 
 export default function main(){
+    if('serviceWorker' in navigator) window.addEventListener('load', async () => {await navigator.serviceWorker.register('./sw.js')})
+
     return(
         {
             id:"pwa",
@@ -67,8 +69,9 @@ export default function main(){
                     color:var(--colorWhite);
                     background:red;
                     box-shadow:0px 0px 0px 0px red;
+		    opacity:0;
                     cursor:pointer;
-                    transition:box-shadow 0.5s;
+                    transition:all 0.5s;
                 }
                 :hover{
                     box-shadow:0px 0px 5px 4px red;
@@ -78,10 +81,11 @@ export default function main(){
                 {
                     target:"element",
                     type:"click",
-		    args:{element:true},
+		    args:{
+			element:true
+		    },
                     function:async (args) => {
-			async function a(args){
-				args.element.removeEventListener("click", a)
+			async function a(args){	
 				const navig = navigator.userAgent;
 				if(pwa != undefined){
 				    pwa.prompt()
@@ -90,11 +94,31 @@ export default function main(){
 				else if( /Safari/i.test(navig) && !/Chrome|CriOS|Edg|EdgiOS|FxiOS|OPR|Opera|Brave/i.test(navig) ) await pwaWindow("Você está em um Safari. Clique aqui e tal")
 				else if(/Firefox\//i.test(navig)) await pwaWindow("Você está em um Firefox. Clique aqui e tal")
 				else await pwaWindow("Dispositivo não compatível")
-				args.element.addEventListener("click", a)
 			}
 			await a(args)
 		    }
-                }
+                },
+		{
+                    target:"window",
+                    type:"beforeinstallprompt",
+		    args:{
+			e:true
+		    },
+                    function:async (e) => {
+			e.preventDefault()
+			window.pwa = e
+		    }
+                },
+		{
+		    target:"window",
+		    type:"load",
+                    function:async () => {
+			if( !(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true)){
+			    document.getElementById("pwa").style.display = "flex"
+		            document.getElementById("pwa").style.opacity = 1
+		        }
+                    }
+		}
             ]
         }
     )
